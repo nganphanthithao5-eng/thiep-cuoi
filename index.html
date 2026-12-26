@@ -47,6 +47,13 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .gn{font:clamp(40px,11vw,60px)/1.15 "Great Vibes",cursive;color:var(--gold);margin:10px 0 14px;overflow-wrap:anywhere}
 .oc button{margin-top:28px;min-height:50px;padding:0 34px;border:0;border-radius:40px;background:var(--gold);color:#fff;font:400 15px "Be Vietnam Pro";letter-spacing:.15em;cursor:pointer}
 body.lock{overflow:hidden}
+.map{display:block;width:100%;height:240px;border:0;border-radius:6px;margin:18px 0 4px;background:#e8e4da}
+.gift{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;align-items:center;max-width:680px;margin:40px auto 0;background:#fff;border:1px solid #e6e1d5;border-radius:8px;padding:28px}
+.gift img{width:100%;max-width:280px;height:auto;margin:auto;aspect-ratio:auto}
+.gift p{margin:0}.gift .k{font-size:12px;letter-spacing:.3em;color:var(--gold)}
+.gift .nm{font:600 24px "Cormorant Garamond",serif;margin:8px 0 4px}
+.gift .acc{font:600 30px "Cormorant Garamond",serif;letter-spacing:.08em;margin:6px 0 14px}
+.gift button{min-height:46px;padding:0 20px;border:1px solid var(--gold);border-radius:30px;background:none;color:var(--gold);font:400 14px "Be Vietnam Pro";cursor:pointer}
 .kb{animation:kb 22s ease-out both}
 @keyframes kb{from{transform:scale(1.18)}to{transform:scale(1)}}
 .cap{color:#fff;text-align:center;padding:0 16px clamp(72px,14vh,140px)}
@@ -146,7 +153,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="d">10 · 01 · 2027</div>
       <i>Tức ngày 03 tháng 12 năm Bính Ngọ</i>
       <p>19/32 Đường Phan Tư, Xóm Phúc Tăng<br>Xã Yên Thành, Tỉnh Nghệ An</p>
-      <a href="https://www.google.com/maps/search/?api=1&query=Phan+T%C6%B0+Ph%C3%BAc+T%C4%83ng+Y%C3%AAn+Th%C3%A0nh+Ngh%E1%BB%87+An">XEM BẢN ĐỒ</a>
+      <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ" src="https://maps.google.com/maps?q=19/32%20Phan%20T%C6%B0%2C%20Ph%C3%BAc%20T%C4%83ng%2C%20Y%C3%AAn%20Th%C3%A0nh%2C%20Ngh%E1%BB%87%20An&z=15&output=embed"></iframe>
+      <a href="https://www.google.com/maps/search/?api=1&query=Phan+T%C6%B0+Ph%C3%BAc+T%C4%83ng+Y%C3%AAn+Th%C3%A0nh+Ngh%E1%BB%87+An">CHỈ ĐƯỜNG</a>
     </div>
     <div class="ev">
       <div class="k">LỄ THÀNH HÔN · TƯ GIA NHÀ TRAI</div>
@@ -155,7 +163,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="d">11 · 01 · 2027</div>
       <i>Tức ngày 04 tháng 12 năm Bính Ngọ</i>
       <p>46 Hoàng Tá Thốn, Xóm Phúc Tăng<br>Xã Yên Thành, Tỉnh Nghệ An</p>
-      <a href="https://www.google.com/maps/search/?api=1&query=Ho%C3%A0ng+T%C3%A1+Th%E1%BB%91n+Y%C3%AAn+Th%C3%A0nh+Ngh%E1%BB%87+An">XEM BẢN ĐỒ</a>
+      <iframe class="map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Bản đồ" src="https://maps.google.com/maps?q=46%20Ho%C3%A0ng%20T%C3%A1%20Th%E1%BB%91n%2C%20Ph%C3%BAc%20T%C4%83ng%2C%20Y%C3%AAn%20Th%C3%A0nh%2C%20Ngh%E1%BB%87%20An&z=15&output=embed"></iframe>
+      <a href="https://www.google.com/maps/search/?api=1&query=Ho%C3%A0ng+T%C3%A1+Th%E1%BB%91n+Y%C3%AAn+Th%C3%A0nh+Ngh%E1%BB%87+An">CHỈ ĐƯỜNG</a>
     </div>
   </div>
   <div class="cd" id="cd"></div>
@@ -168,6 +177,22 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   <div class="sprocket"></div>
   <div class="nav"><button id="prev" aria-label="Ảnh trước">‹</button><button id="next" aria-label="Ảnh sau">›</button></div>
 </div>
+
+<section class="r" id="mung-cuoi">
+  <p class="pre">MỪNG CƯỚI</p>
+  <h2>Hộp mừng cưới</h2>
+  <p class="quote" style="font-size:20px">Sự hiện diện của bạn là món quà ý nghĩa nhất.<br>Nếu muốn gửi lời chúc mừng từ xa, bạn có thể chuyển khoản:</p>
+  <div class="gift">
+    <img src="img/qr.svg" alt="Mã QR chuyển khoản VietinBank" loading="lazy">
+    <div>
+      <p class="k">NHÀ GÁI · CÔ DÂU</p>
+      <p class="nm">PHAN THI THAO NGAN</p>
+      <p>VietinBank · CN Bắc Nghệ An</p>
+      <p class="acc" id="acc">100872091233</p>
+      <button id="cp">Sao chép số tài khoản</button>
+    </div>
+  </div>
+</section>
 
 <section class="r" id="rsvp">
   <p class="pre">XÁC NHẬN THAM DỰ</p>
@@ -238,6 +263,7 @@ const ov=document.getElementById('ov'),qs=new URLSearchParams(location.search),g
 if(guest){document.getElementById('gn').textContent=guest;document.getElementById('rn').value=guest}
 document.body.classList.add('lock');
 document.getElementById('op').onclick=()=>{ov.classList.add('hide');document.body.classList.remove('lock');play();setTimeout(()=>ov.remove(),1100)};
+document.getElementById('cp').onclick=e=>navigator.clipboard.writeText('100872091233').then(()=>{e.target.textContent='Đã sao chép'}).catch(()=>{e.target.textContent='Bạn chép giúp số ở trên nhé'});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelector(':scope>img:not(.bg)')?.classList.add('kb')}}),{threshold:.12});
 document.querySelectorAll('.scene>img').forEach(i=>{const b=i.cloneNode();b.className='bg';b.alt='';b.style.objectPosition='';i.before(b)});
 document.querySelectorAll('.r').forEach(el=>io.observe(el));
