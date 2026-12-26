@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phan Hiếu & Thảo Ngân</title>
+<meta name="claude:search" content="Thiệp cưới online phong cách điện ảnh: nền màu ngà, chữ xanh lam, khung hình có viền đen như phim, hạt phim, ảnh cưới toàn màn hình từ từ phóng to, chữ kiểu poster phim. Có lịch tiệc và lễ thành hôn, đếm ngược, các cảnh ảnh cưới lướt ngang như cuộn phim.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Be+Vietnam+Pro:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#faf7f1;--ink:#1d2547;--dim:#7a7868;--gold:#2f449e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+body::after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:9;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:g 1s steps(4) infinite}
+@keyframes g{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.serif{font-family:"Cormorant Garamond",serif}
+.scene{position:relative;min-height:100svh;overflow:hidden;display:grid;place-items:end center;isolation:isolate}
+.scene>img{position:absolute;inset:0;z-index:-2;filter:saturate(.9) contrast(1.04) brightness(.95)}
+.scene::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#0000 55%,#0005),linear-gradient(180deg,#0000 45%,#0d1638cc)}
+.bars::after{content:"";position:absolute;inset:0;pointer-events:none;border-block:clamp(22px,6vh,60px) solid var(--bg)}
+.scene>img.bg{object-fit:cover;filter:blur(28px) brightness(.75) saturate(.9);transform:scale(1.15);z-index:-3}
+@media (min-aspect-ratio:1/1){.scene>img:not(.bg){object-fit:contain}}
+@media (min-aspect-ratio:1/1){.hero{place-items:center start}.hero::after{border:0}.hero>img:not(.bg){left:auto;right:0;width:52%}.hero::before{background:linear-gradient(90deg,#0d1638aa,#0d163844 48%,#0000 52%)}.hero .cap{width:48%;padding:0 24px}.hero h1{font-size:clamp(44px,5.6vw,100px)}}
+@media (max-aspect-ratio:1/1){.hero .cap{padding-bottom:clamp(64px,10vh,96px)}.hero h1{font-size:clamp(38px,10vw,64px)}.hero h1 i{font-size:clamp(32px,8vw,52px);margin:0}.hero .pre{margin-bottom:8px}.hero .date{margin-top:10px}.hero .scroll-hint{bottom:clamp(30px,5vh,50px)}}
+.kb{animation:kb 22s ease-out both}
+@keyframes kb{from{transform:scale(1.18)}to{transform:scale(1)}}
+.cap{color:#fff;text-align:center;padding:0 16px clamp(72px,14vh,140px)}
+.pre{font:400 13px "Be Vietnam Pro";letter-spacing:.32em;color:var(--gold)}.cap .pre{color:#f1dfb0;margin:0 0 18px}
+h1{font:400 clamp(46px,11vw,120px)/1 "Cormorant Garamond",serif;margin:0;letter-spacing:.02em}
+h1 i{font:clamp(40px,8vw,90px) "Great Vibes",cursive;color:#f1dfb0;display:block;margin:.1em 0}
+.date{font:400 clamp(20px,4vw,28px) "Cormorant Garamond",serif;letter-spacing:.3em;margin-top:22px}
+.scroll-hint{position:absolute;bottom:clamp(30px,7vh,70px);left:50%;translate:-50%;font-size:12px;letter-spacing:.3em;color:#fffb}
+section{max-width:1080px;margin:auto;padding:110px 16px;text-align:center}
+h2{font:400 clamp(36px,7vw,64px)/1.05 "Cormorant Garamond",serif;margin:0 0 14px}
+h2 i{color:var(--gold)}
+.quote{font:italic 400 clamp(22px,4vw,30px)/1.45 "Cormorant Garamond",serif;max-width:720px;margin:0 auto;color:#454a66}
+.cast{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,3vw,40px);margin-top:64px}
+.cast figure{margin:0;aspect-ratio:2/3;overflow:hidden}
+.cast img{filter:grayscale(.35) contrast(1.05);transition:2s}
+.cast figure:hover img{filter:none;transform:scale(1.04)}
+.cast h3{font:400 30px "Cormorant Garamond",serif;margin:18px 0 2px}
+.cast p{margin:0;color:var(--dim);font-size:14px}
+.credits{margin-top:72px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:40px;font-size:15px}
+.credits b{display:block;font:400 12px "Be Vietnam Pro";letter-spacing:.3em;color:var(--gold);margin-bottom:10px}
+.credits small{color:var(--dim)}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:2px;margin-top:48px;background:#d9d4c7}
+.ev{background:var(--bg);padding:44px 24px}
+.ev .k{font-size:12px;letter-spacing:.3em;color:var(--gold)}
+.ev h3{font:400 28px "Cormorant Garamond",serif;margin:10px 0 18px}
+.ev .t{font:400 clamp(44px,8vw,64px)/1 "Cormorant Garamond",serif}
+.ev .d{font:400 22px "Cormorant Garamond",serif;letter-spacing:.15em;margin:8px 0}
+.ev i{color:var(--dim)}
+.ev p{color:#454a66}
+.ev a{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 22px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:13px;letter-spacing:.2em}
+.cd{display:flex;justify-content:center;gap:clamp(18px,6vw,64px);margin-top:72px}
+.cd b{display:block;font:400 clamp(40px,9vw,72px)/1 "Cormorant Garamond",serif}
+.cd span{font-size:11px;letter-spacing:.3em;color:var(--dim)}
+.reel{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:#1d2547;padding:22px 0;position:relative}
+.reel figure{flex:0 0 min(80vw,420px);aspect-ratio:2/3;margin:0;scroll-snap-align:center;overflow:hidden;position:relative}
+.reel img{filter:saturate(.8) contrast(1.06)}
+.reel figcaption{position:absolute;left:12px;bottom:10px;font:400 11px "Be Vietnam Pro";letter-spacing:.25em;color:#fffa}
+.sprocket{height:14px;background:repeating-linear-gradient(90deg,#1d2547 0 14px,#faf7f1 14px 26px)}
+.nav{display:flex;justify-content:center;gap:14px;margin-top:22px}
+.nav button{width:50px;height:50px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--gold);font-size:20px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.end .cap{padding-bottom:clamp(90px,16vh,160px)}
+.end h2{font:clamp(60px,13vw,130px) "Great Vibes",cursive;color:#f1dfb0}.cap .quote{color:#fff!important}.cap h2 i{color:#f1dfb0}
+@media (prefers-reduced-motion:no-preference){.r{opacity:0;transform:translateY(30px);filter:blur(6px);transition:1.6s cubic-bezier(.2,.7,.2,1)}.r.in{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){.kb,body::after{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="scene bars hero">
+  <img class="kb" src="img/7456.jpg" alt="Nụ hôn dưới voan" style="object-position:50% 35%">
+  <div class="cap">
+    <p class="pre">TRÂN TRỌNG BÁO TIN LỄ THÀNH HÔN</p>
+    <h1>Phan Hiếu<i>&amp;</i>Thảo Ngân</h1>
+    <p class="date">11 · 01 · 2027</p>
+  </div>
+  <span class="scroll-hint">CUỘN XUỐNG</span>
+</header>
+
+<section class="r">
+  <p class="pre">MỘT CÂU CHUYỆN TÌNH</p>
+  <p class="quote">Chúng mình sắp về chung một nhà. Thật vui nếu có bạn ngồi ở hàng ghế đầu, cùng xem cảnh đẹp nhất của bộ phim này.</p>
+  <div class="cast">
+    <div><figure><img src="img/8537.jpg" alt="Chú rể" style="object-position:50% 20%"></figure><h3>Phan Hiếu</h3><p>Trưởng nam</p></div>
+    <div><figure><img src="img/8105.jpg" alt="Cô dâu" style="object-position:50% 20%"></figure><h3>Thảo Ngân</h3><p>Trưởng nữ</p></div>
+  </div>
+  <div class="credits">
+    <div><b>NHÀ TRAI</b>Ông Phan Văn Huy · Bà Vũ Thị Hiệp<br><small>46 Hoàng Tá Thốn, Xóm Phúc Tăng, Xã Yên Thành, Tỉnh Nghệ An</small></div>
+    <div><b>NHÀ GÁI</b>Ông Phan Văn Chung · Bà Trần Thị Xuân<br><small>19/32 Đường Phan Tư, Xóm Phúc Tăng, Xã Yên Thành, Tỉnh Nghệ An</small></div>
+  </div>
+</section>
+
+<div class="scene bars r" style="min-height:80svh"><img src="img/7517.jpg" alt="Cô dâu chú rể trên bãi cỏ" style="object-position:50% 42%"><div class="cap"><h2><i>Save the date</i></h2></div></div>
+
+<section class="r">
+  <p class="pre">LỊCH CHIẾU</p>
+  <h2>Ngày chung đôi</h2>
+  <div class="events">
+    <div class="ev">
+      <div class="k">TIỆC CƯỚI · TƯ GIA NHÀ GÁI</div>
+      <h3>Chủ nhật</h3>
+      <div class="t">16:00</div>
+      <div class="d">10 · 01 · 2027</div>
+      <i>Tức ngày 03 tháng 12 năm Bính Ngọ</i>
+      <p>19/32 Đường Phan Tư, Xóm Phúc Tăng<br>Xã Yên Thành, Tỉnh Nghệ An</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Phan+T%C6%B0+Ph%C3%BAc+T%C4%83ng+Y%C3%AAn+Th%C3%A0nh+Ngh%E1%BB%87+An">XEM BẢN ĐỒ</a>
+    </div>
+    <div class="ev">
+      <div class="k">LỄ THÀNH HÔN · TƯ GIA NHÀ TRAI</div>
+      <h3>Thứ hai</h3>
+      <div class="t">11:00</div>
+      <div class="d">11 · 01 · 2027</div>
+      <i>Tức ngày 04 tháng 12 năm Bính Ngọ</i>
+      <p>46 Hoàng Tá Thốn, Xóm Phúc Tăng<br>Xã Yên Thành, Tỉnh Nghệ An</p>
+      <a href="https://www.google.com/maps/search/?api=1&query=Ho%C3%A0ng+T%C3%A1+Th%E1%BB%91n+Y%C3%AAn+Th%C3%A0nh+Ngh%E1%BB%87+An">XEM BẢN ĐỒ</a>
+    </div>
+  </div>
+  <div class="cd" id="cd"></div>
+</section>
+
+<div class="r">
+  <section style="padding-bottom:40px"><p class="pre">NHỮNG THƯỚC PHIM</p><h2>Album ảnh cưới</h2></section>
+  <div class="sprocket"></div>
+  <div class="reel" id="reel"></div>
+  <div class="sprocket"></div>
+  <div class="nav"><button id="prev" aria-label="Ảnh trước">‹</button><button id="next" aria-label="Ảnh sau">›</button></div>
+</div>
+
+<footer class="scene bars end r" style="margin-top:110px">
+  <img src="img/8146.jpg" alt="Cô dâu chú rể trong studio hoa khô" style="object-position:50% 30%">
+  <div class="cap">
+    <p class="quote" style="color:var(--ink)">Sự hiện diện của quý khách<br>là niềm vinh dự cho gia đình chúng tôi</p>
+    <h2>The beginning</h2>
+    <p class="pre" style="margin:0">PHAN HIẾU &amp; THẢO NGÂN · 2027</p>
+  </div>
+</footer>
+
+<script>
+{
+const pics=['7652','7318x','7103','7088','7735','7531','7175','7928','8030','8322','8381','8471','8288','8396','7620','7782','8746','8657','8720','8767','7213'];
+const reel=document.getElementById('reel');
+reel.innerHTML=pics.map((p,i)=>`<figure><img loading="lazy" src="img/${p}.jpg" alt="Ảnh cưới"><figcaption>CẢNH ${String(i+1).padStart(2,'0')}</figcaption></figure>`).join('');
+const step=d=>reel.scrollBy({left:d*reel.firstElementChild.clientWidth,behavior:'smooth'});
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+const cd=document.getElementById('cd'),T=new Date(2027,0,10,16,0).getTime();
+const tick=()=>{const s=Math.max(0,(T-Date.now())/1000|0);cd.innerHTML=[[s/86400|0,'NGÀY'],[s/3600%24|0,'GIỜ'],[s/60%60|0,'PHÚT'],[s%60,'GIÂY']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')};
+tick();setInterval(tick,1000);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelector(':scope>img:not(.bg)')?.classList.add('kb')}}),{threshold:.12});
+document.querySelectorAll('.scene>img').forEach(i=>{const b=i.cloneNode();b.className='bg';b.alt='';b.style.objectPosition='';i.before(b)});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
