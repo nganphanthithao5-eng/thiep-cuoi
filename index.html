@@ -37,6 +37,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .w{background:#fff;border:1px solid #e6e1d5;border-radius:6px;padding:16px 18px}
 .w b{font-weight:400;color:var(--ink)}.w small{float:inline-end;color:var(--gold);font-size:13px}
 .w p{margin:6px 0 0;font:italic 19px/1.45 "Cormorant Garamond",serif;color:#454a66}
+.mu{position:fixed;right:16px;bottom:16px;z-index:10;width:50px;height:50px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px #0003}.mu.on{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
 .kb{animation:kb 22s ease-out both}
 @keyframes kb{from{transform:scale(1.18)}to{transform:scale(1)}}
 .cap{color:#fff;text-align:center;padding:0 16px clamp(72px,14vh,140px)}
@@ -172,6 +173,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   </div>
 </footer>
 
+<button id="mu" class="mu" aria-label="Bật nhạc" hidden>♪</button>
+<audio id="au" src="nhac-nen.mp3" loop preload="auto"></audio>
 <script>
 {
 const pics=['7652','7318x','7103','7088','7735','7531','7175','7928','8030','8322','8381','8471','8288','8396','7620','7782','8746','8657','8720','8767','7213'];
@@ -197,6 +200,15 @@ document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
  if(!API){rs.textContent='Sổ lưu bút chưa được kết nối.';return}
  rb.disabled=true;rs.textContent='Đang gửi...';
  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(r=>r.json()).then(()=>{rs.textContent='Cảm ơn bạn! Lời chúc đã được gửi tới Hiếu & Ngân.';e.target.reset();rc.disabled=false;load()}).catch(()=>{rs.textContent='Gửi chưa được, bạn thử lại giúp nhé.'}).finally(()=>rb.disabled=false)});
+const au=document.getElementById('au'),mu=document.getElementById('mu');
+au.volume=.5;
+au.addEventListener('canplay',()=>mu.hidden=false,{once:true});
+const setOn=on=>{mu.classList.toggle('on',on);mu.setAttribute('aria-label',on?'Tắt nhạc':'Bật nhạc')};
+const play=()=>au.play().then(()=>setOn(true)).catch(()=>{});
+mu.onclick=e=>{e.stopPropagation();au.paused?play():(au.pause(),setOn(false))};
+const first=()=>{if(au.paused&&!mu.dataset.off)play()};
+['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,first,{once:true}));
+mu.addEventListener('click',()=>{if(au.paused)mu.dataset.off=1});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelector(':scope>img:not(.bg)')?.classList.add('kb')}}),{threshold:.12});
 document.querySelectorAll('.scene>img').forEach(i=>{const b=i.cloneNode();b.className='bg';b.alt='';b.style.objectPosition='';i.before(b)});
 document.querySelectorAll('.r').forEach(el=>io.observe(el));
