@@ -177,7 +177,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 <audio id="au" src="nhac-nen.mp3" loop preload="auto"></audio>
 <script>
 {
-const pics=['7652','7318x','7103','7088','7735','7531','7175','7928','8030','8322','8381','8471','8288','8396','7620','7782','8746','8657','8720','8767','7213'];
+const pics=['7652','7318x','7103','7088','7735','7531','7928','8030','8322','8381','8471','8288','8396','7620','7782','8746','8657','8720','8767','7213'];
 const reel=document.getElementById('reel');
 reel.innerHTML=pics.map((p,i)=>`<figure><img loading="lazy" src="img/${p}.jpg" alt="Ảnh cưới"><figcaption>CẢNH ${String(i+1).padStart(2,'0')}</figcaption></figure>`).join('');
 const step=d=>reel.scrollBy({left:d*reel.firstElementChild.clientWidth,behavior:'smooth'});
