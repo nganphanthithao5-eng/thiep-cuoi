@@ -23,6 +23,20 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 @media (min-aspect-ratio:1/1){.scene>img:not(.bg){object-fit:contain}}
 @media (min-aspect-ratio:1/1){.hero{place-items:center start}.hero::after{border:0}.hero>img:not(.bg){left:auto;right:0;width:52%}.hero::before{background:linear-gradient(90deg,#0d1638aa,#0d163844 48%,#0000 52%)}.hero .cap{width:48%;padding:0 24px}.hero h1{font-size:clamp(44px,5.6vw,100px)}}
 @media (max-aspect-ratio:1/1){.hero .cap{padding-bottom:clamp(64px,10vh,96px)}.hero h1{font-size:clamp(38px,10vw,64px)}.hero h1 i{font-size:clamp(32px,8vw,52px);margin:0}.hero .pre{margin-bottom:8px}.hero .date{margin-top:10px}.hero .scroll-hint{bottom:clamp(30px,5vh,50px)}}
+.rf{display:grid;gap:14px;max-width:640px;margin:40px auto 0;text-align:start}
+.rf .row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.rf input,.rf select,.rf textarea{font:16px "Be Vietnam Pro",sans-serif;color:var(--ink);background:#fff;border:1px solid #d9d4c7;border-radius:6px;padding:14px;min-height:48px;width:100%}
+.rf textarea{resize:vertical}
+.rf input:focus,.rf select:focus,.rf textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.rf button{min-height:52px;border:0;border-radius:6px;background:var(--gold);color:#fff;font:400 15px "Be Vietnam Pro";letter-spacing:.12em;cursor:pointer}
+.rf button:disabled{opacity:.6}
+.rs{margin:0;text-align:center;color:var(--gold);min-height:1.5em}
+.gh{display:flex;justify-content:space-between;align-items:baseline;max-width:640px;margin:64px auto 14px}
+.gh h3{font:400 30px "Cormorant Garamond",serif;margin:0}.gh span{color:var(--dim);font-size:14px}
+.wl{display:grid;gap:12px;max-width:640px;margin:auto;text-align:start;max-height:560px;overflow-y:auto}
+.w{background:#fff;border:1px solid #e6e1d5;border-radius:6px;padding:16px 18px}
+.w b{font-weight:400;color:var(--ink)}.w small{float:inline-end;color:var(--gold);font-size:13px}
+.w p{margin:6px 0 0;font:italic 19px/1.45 "Cormorant Garamond",serif;color:#454a66}
 .kb{animation:kb 22s ease-out both}
 @keyframes kb{from{transform:scale(1.18)}to{transform:scale(1)}}
 .cap{color:#fff;text-align:center;padding:0 16px clamp(72px,14vh,140px)}
@@ -131,6 +145,24 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   <div class="nav"><button id="prev" aria-label="Ảnh trước">‹</button><button id="next" aria-label="Ảnh sau">›</button></div>
 </div>
 
+<section class="r" id="rsvp">
+  <p class="pre">XÁC NHẬN THAM DỰ</p>
+  <h2>Bạn sẽ đến chứ?</h2>
+  <p class="quote" style="font-size:20px">Để lại đôi lời chúc cho Hiếu &amp; Ngân nhé</p>
+  <form id="f" class="rf">
+    <input id="rn" maxlength="60" placeholder="Tên của bạn *" required autocomplete="name">
+    <div class="row">
+      <select id="ra"><option value="yes">Có, tôi sẽ tham dự</option><option value="no">Rất tiếc, tôi không đến được</option></select>
+      <select id="rc"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+    </div>
+    <textarea id="rm" maxlength="500" rows="4" placeholder="Gửi lời chúc đến Phan Hiếu &amp; Thảo Ngân..."></textarea>
+    <button id="rb">Gửi xác nhận &amp; lời chúc</button>
+    <p id="rs" class="rs" role="status"></p>
+  </form>
+  <div class="gh"><h3>Sổ lưu bút</h3><span id="rk"></span></div>
+  <div id="wl" class="wl"></div>
+</section>
+
 <footer class="scene bars end r" style="margin-top:110px">
   <img src="img/8146.jpg" alt="Cô dâu chú rể trong studio hoa khô" style="object-position:50% 30%">
   <div class="cap">
@@ -152,6 +184,19 @@ addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='Arrow
 const cd=document.getElementById('cd'),T=new Date(2027,0,10,16,0).getTime();
 const tick=()=>{const s=Math.max(0,(T-Date.now())/1000|0);cd.innerHTML=[[s/86400|0,'NGÀY'],[s/3600%24|0,'GIỜ'],[s/60%60|0,'PHÚT'],[s%60,'GIÂY']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')};
 tick();setInterval(tick,1000);
+const API=''; // dán link Web app của Google Apps Script vào đây
+const wl=document.getElementById('wl'),rk=document.getElementById('rk'),rs=document.getElementById('rs'),rb=document.getElementById('rb');
+const card=w=>{const d=document.createElement('div');d.className='w';const b=document.createElement('b');b.textContent=w.name;const sm=document.createElement('small');sm.textContent=w.attend==='yes'?`Sẽ tham dự (${w.count} người)`:'Gửi lời chúc';d.append(b,sm);if(w.msg){const p=document.createElement('p');p.textContent='“'+w.msg+'”';d.append(p)}return d};
+const show=a=>{wl.replaceChildren(...a.map(card));rk.textContent=a.length?a.length+' lời chúc':'Hãy là người đầu tiên gửi lời chúc'};
+const load=()=>{if(!API){show([]);return}fetch(API).then(r=>r.json()).then(a=>show(Array.isArray(a)?a:[])).catch(()=>{rk.textContent='Chưa tải được lời chúc'})};
+load();
+const ra=document.getElementById('ra'),rc=document.getElementById('rc');ra.onchange=()=>rc.disabled=ra.value!=='yes';
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+ const d={name:document.getElementById('rn').value.trim(),attend:ra.value,count:ra.value==='yes'?+rc.value:0,msg:document.getElementById('rm').value.trim()};
+ if(!d.name)return;
+ if(!API){rs.textContent='Sổ lưu bút chưa được kết nối.';return}
+ rb.disabled=true;rs.textContent='Đang gửi...';
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(r=>r.json()).then(()=>{rs.textContent='Cảm ơn bạn! Lời chúc đã được gửi tới Hiếu & Ngân.';e.target.reset();rc.disabled=false;load()}).catch(()=>{rs.textContent='Gửi chưa được, bạn thử lại giúp nhé.'}).finally(()=>rb.disabled=false)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelector(':scope>img:not(.bg)')?.classList.add('kb')}}),{threshold:.12});
 document.querySelectorAll('.scene>img').forEach(i=>{const b=i.cloneNode();b.className='bg';b.alt='';b.style.objectPosition='';i.before(b)});
 document.querySelectorAll('.r').forEach(el=>io.observe(el));
