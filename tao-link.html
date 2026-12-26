@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tạo link thiệp mời</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Be+Vietnam+Pro:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#faf7f1;color:#1d2547;font:300 16px/1.6 "Be Vietnam Pro",system-ui,sans-serif}
+main{max-width:720px;margin:auto;padding:48px 16px}
+h1{font:500 clamp(32px,6vw,44px)/1.1 "Cormorant Garamond",serif;margin:0 0 8px}
+p{color:#5c6080;margin:0 0 20px}
+textarea{width:100%;font:16px "Be Vietnam Pro",sans-serif;padding:14px;border:1px solid #d9d4c7;border-radius:6px;background:#fff;color:inherit}
+textarea:focus,button:focus-visible{outline:2px solid #2f449e}
+button{min-height:46px;padding:0 20px;border:0;border-radius:6px;background:#2f449e;color:#fff;font:400 15px "Be Vietnam Pro";cursor:pointer}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 28px}
+.bar .alt{background:#fff;color:#2f449e;border:1px solid #2f449e}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+li{background:#fff;border:1px solid #e6e1d5;border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center}
+li b{font-weight:400}
+li a{grid-column:1;font-size:13px;color:#2f449e;overflow-wrap:anywhere}
+li button{grid-row:1/3;grid-column:2;min-height:44px;padding:0 14px;font-size:14px}
+li button.done{background:#3c8a5a}
+</style>
+</head>
+<body>
+<main>
+  <h1>Tạo link thiệp mời</h1>
+  <p>Gõ tên khách, mỗi dòng một người, ví dụ: Anh Tuấn, Cô Lan và gia đình. Mỗi người sẽ có một link riêng, mở ra thấy dòng "Trân trọng kính mời" kèm tên họ.</p>
+  <textarea id="names" rows="7" placeholder="Thuận Anh và người thương&#10;Gia đình chú Hùng&#10;Bạn Minh Thư"></textarea>
+  <div class="bar">
+    <button id="make">Tạo link</button>
+    <button id="all" class="alt" hidden>Sao chép tất cả</button>
+  </div>
+  <ul id="out"></ul>
+</main>
+<script>
+{
+const BASE='https://nganphanthithao5-eng.github.io/thiep-cuoi/';
+const names=document.getElementById('names'),out=document.getElementById('out'),all=document.getElementById('all');
+try{names.value=localStorage.getItem('tl-names')||''}catch(e){}
+const copy=(text,btn,label)=>navigator.clipboard.writeText(text).then(()=>{btn.textContent='Đã chép';btn.classList.add('done');setTimeout(()=>{btn.textContent=label;btn.classList.remove('done')},1500)}).catch(()=>{btn.textContent='Không chép được'});
+let rows=[];
+const make=()=>{
+  rows=names.value.split('\n').map(n=>n.trim()).filter(Boolean).map(n=>({n,u:BASE+'?moi='+encodeURIComponent(n)}));
+  try{localStorage.setItem('tl-names',names.value)}catch(e){}
+  out.replaceChildren(...rows.map(r=>{
+    const li=document.createElement('li'),b=document.createElement('b'),a=document.createElement('a'),btn=document.createElement('button');
+    b.textContent=r.n;a.textContent=r.u;a.href=r.u;btn.textContent='Sao chép';
+    btn.onclick=()=>copy(r.u,btn,'Sao chép');
+    li.append(b,btn,a);return li}));
+  all.hidden=!rows.length;
+};
+document.getElementById('make').onclick=make;
+all.onclick=()=>copy(rows.map(r=>r.n+': '+r.u).join('\n'),all,'Sao chép tất cả');
+if(names.value)make();
+}
+</script>
+</body>
+</html>

@@ -38,6 +38,15 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .w b{font-weight:400;color:var(--ink)}.w small{float:inline-end;color:var(--gold);font-size:13px}
 .w p{margin:6px 0 0;font:italic 19px/1.45 "Cormorant Garamond",serif;color:#454a66}
 .mu{position:fixed;right:16px;bottom:16px;z-index:10;width:50px;height:50px;border-radius:50%;border:0;background:var(--gold);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 4px 14px #0003}.mu.on{animation:spin 4s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.ov{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:#0d1638;transition:opacity 1s,visibility 1s}
+.ov>img{position:absolute;inset:0;opacity:.45;filter:blur(2px)}
+.ov.hide{opacity:0;visibility:hidden}
+.oc{position:relative;background:var(--bg);color:var(--ink);text-align:center;padding:44px 28px;max-width:440px;width:100%;border:1px solid #d9d4c7;outline:1px solid var(--bg);outline-offset:6px;box-shadow:0 20px 60px #0008}
+.on{font:400 clamp(28px,7vw,38px) "Cormorant Garamond",serif;margin:0 0 22px}.on i{font-family:"Great Vibes",cursive;color:var(--gold)}
+.ok{margin:0;color:#454a66}
+.gn{font:clamp(40px,11vw,60px)/1.15 "Great Vibes",cursive;color:var(--gold);margin:10px 0 14px;overflow-wrap:anywhere}
+.oc button{margin-top:28px;min-height:50px;padding:0 34px;border:0;border-radius:40px;background:var(--gold);color:#fff;font:400 15px "Be Vietnam Pro";letter-spacing:.15em;cursor:pointer}
+body.lock{overflow:hidden}
 .kb{animation:kb 22s ease-out both}
 @keyframes kb{from{transform:scale(1.18)}to{transform:scale(1)}}
 .cap{color:#fff;text-align:center;padding:0 16px clamp(72px,14vh,140px)}
@@ -86,6 +95,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 </style>
 </head>
 <body>
+<div id="ov" class="ov" role="dialog" aria-modal="true" aria-labelledby="gn">
+  <img src="img/7456.jpg" alt="">
+  <div class="oc">
+    <p class="pre">THIỆP MỜI CƯỚI</p>
+    <p class="on">Phan Hiếu <i>&amp;</i> Thảo Ngân</p>
+    <p class="ok">Trân trọng kính mời</p>
+    <p class="gn" id="gn">Quý khách</p>
+    <p class="ok">tới dự lễ thành hôn của chúng tôi<br>Chủ nhật, 10 · 01 · 2027</p>
+    <button id="op">Mở thiệp</button>
+  </div>
+</div>
 
 <header class="scene bars hero">
   <img class="kb" src="img/7456.jpg" alt="Nụ hôn dưới voan" style="object-position:50% 35%">
@@ -209,6 +229,10 @@ mu.onclick=e=>{e.stopPropagation();au.paused?play():(au.pause(),setOn(false))};
 const first=()=>{if(au.paused&&!mu.dataset.off)play()};
 ['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,first,{once:true}));
 mu.addEventListener('click',()=>{if(au.paused)mu.dataset.off=1});
+const ov=document.getElementById('ov'),guest=(new URLSearchParams(location.search).get('moi')||'').trim().slice(0,80);
+if(guest){document.getElementById('gn').textContent=guest;document.getElementById('rn').value=guest}
+document.body.classList.add('lock');
+document.getElementById('op').onclick=()=>{ov.classList.add('hide');document.body.classList.remove('lock');play();setTimeout(()=>ov.remove(),1100)};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelector(':scope>img:not(.bg)')?.classList.add('kb')}}),{threshold:.12});
 document.querySelectorAll('.scene>img').forEach(i=>{const b=i.cloneNode();b.className='bg';b.alt='';b.style.objectPosition='';i.before(b)});
 document.querySelectorAll('.r').forEach(el=>io.observe(el));
