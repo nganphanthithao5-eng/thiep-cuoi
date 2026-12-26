@@ -54,6 +54,20 @@ body.lock{overflow:hidden}
 .gift .nm{font:600 24px "Cormorant Garamond",serif;margin:8px 0 4px}
 .gift .acc{font:600 30px "Cormorant Garamond",serif;letter-spacing:.08em;margin:6px 0 14px}
 .gift button{min-height:46px;padding:0 20px;border:1px solid var(--gold);border-radius:30px;background:none;color:var(--gold);font:400 14px "Be Vietnam Pro";cursor:pointer}
+.gbox{display:block;margin:30px auto 0;background:none;border:0;cursor:pointer;color:var(--gold);font:400 15px "Be Vietnam Pro";letter-spacing:.1em}
+.gbox svg{width:min(78vw,340px);height:auto;display:block;overflow:visible}
+.gbox .body,.gbox .lid{transform-box:fill-box;transform-origin:50% 100%}
+.gbox:hover .lid,.gbox:focus-visible .lid{transform:translateY(-6px) rotate(-3deg)}
+.gbox .lid{transition:transform .5s}
+.gbox.open .lid{transform:translateY(-70px) rotate(-18deg)}
+@media (prefers-reduced-motion:no-preference){.gbox .body{animation:wob 3s ease-in-out infinite}.gbox .sm{animation:fl 4s ease-in-out infinite}.gbox .s2{animation-delay:-1.3s}.gbox .s3{animation-delay:-2.6s}}
+@keyframes wob{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.5deg)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.gm{position:fixed;inset:0;z-index:15;background:#0d1638b0;display:grid;place-items:center;padding:16px;overflow:auto}
+.gm[hidden]{display:none}
+.gm .gift{position:relative;margin:0;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.gx{position:absolute;top:6px;right:8px;width:44px;height:44px;border:0;background:none;font-size:30px;color:var(--dim);cursor:pointer}
 .kb{animation:kb 22s ease-out both}
 @keyframes kb{from{transform:scale(1.18)}to{transform:scale(1)}}
 .cap{color:#fff;text-align:center;padding:0 16px clamp(72px,14vh,140px)}
@@ -182,8 +196,28 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   <p class="pre">MỪNG CƯỚI</p>
   <h2>Hộp mừng cưới</h2>
   <p class="quote" style="font-size:20px">Sự hiện diện của bạn là món quà ý nghĩa nhất.<br>Nếu muốn gửi lời chúc mừng từ xa, bạn có thể chuyển khoản:</p>
-  <div class="gift">
-    <img src="img/qr.svg?v=2" alt="Mã QR chuyển khoản VietinBank" loading="lazy">
+  <button class="gbox" id="gbox" aria-label="Mở hộp mừng cưới">
+    <svg viewBox="0 0 300 300" aria-hidden="true">
+      <defs><linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#2a3b8f"/><stop offset=".55" stop-color="#3a4fb0"/><stop offset="1" stop-color="#22307a"/></linearGradient>
+      <pattern id="fl" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="5" fill="#ffffff22"/><circle cx="30" cy="28" r="3" fill="#ffffff1a"/><path d="M20 4q4 6 0 12q-4-6 0-12" fill="#f1dfb033"/></pattern></defs>
+      <g class="sm"><rect x="22" y="70" width="44" height="40" rx="4" fill="#f1dfb0"/><rect x="40" y="70" width="8" height="40" fill="#2f449e"/><rect x="22" y="86" width="44" height="8" fill="#2f449e"/></g>
+      <g class="sm s2"><rect x="236" y="56" width="40" height="36" rx="4" fill="#fff"/><rect x="252" y="56" width="8" height="36" fill="#9fb1ff"/><rect x="236" y="70" width="40" height="8" fill="#9fb1ff"/></g>
+      <g class="sm s3"><rect x="30" y="226" width="46" height="42" rx="4" fill="#dfe6ff"/><rect x="49" y="226" width="8" height="42" fill="#d9b878"/></g>
+      <g class="sm s2"><rect x="232" y="214" width="42" height="40" rx="4" fill="#f1dfb0"/><rect x="249" y="214" width="8" height="40" fill="#c96f6f"/></g>
+      <path d="M248 120l4 10l10 4l-10 4l-4 10l-4-10l-10-4l10-4z" fill="#d9b878"/>
+      <path d="M58 150l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z" fill="#d9b878"/>
+      <g class="body"><rect x="85" y="140" width="130" height="120" rx="6" fill="url(#gb)"/><rect x="85" y="140" width="130" height="120" rx="6" fill="url(#fl)"/>
+        <rect x="140" y="140" width="20" height="120" fill="#f1dfb0"/></g>
+      <g class="lid"><rect x="78" y="112" width="144" height="34" rx="5" fill="#33459f"/><rect x="78" y="112" width="144" height="34" rx="5" fill="url(#fl)"/><rect x="140" y="112" width="20" height="34" fill="#f1dfb0"/>
+        <path d="M150 112c-30-40-62-22-44-4c8 8 30 6 44 4zM150 112c30-40 62-22 44-4c-8 8-30 6-44 4z" fill="#f1dfb0" stroke="#d9b878" stroke-width="2"/><circle cx="150" cy="110" r="9" fill="#d9b878"/></g>
+    </svg>
+    <span>Nhấn để mở</span>
+  </button>
+</section>
+<div class="gm" id="gm" hidden>
+  <div class="gift" role="dialog" aria-modal="true" aria-label="Thông tin mừng cưới">
+    <button class="gx" id="gx" aria-label="Đóng">×</button>
+    <img src="img/qr.svg?v=2" alt="Mã QR chuyển khoản VietinBank">
     <div>
       <p class="k">NHÀ GÁI · CÔ DÂU</p>
       <p class="nm">PHAN THI THAO NGAN</p>
@@ -192,7 +226,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
       <button id="cp">Sao chép số tài khoản</button>
     </div>
   </div>
-</section>
+</div>
 
 <section class="r" id="rsvp">
   <p class="pre">XÁC NHẬN THAM DỰ</p>
@@ -264,6 +298,11 @@ if(guest){document.getElementById('gn').textContent=guest;document.getElementByI
 document.body.classList.add('lock');
 document.getElementById('op').onclick=()=>{ov.classList.add('hide');document.body.classList.remove('lock');play();setTimeout(()=>ov.remove(),1100)};
 document.getElementById('cp').onclick=e=>navigator.clipboard.writeText('100872091233').then(()=>{e.target.textContent='Đã sao chép'}).catch(()=>{e.target.textContent='Bạn chép giúp số ở trên nhé'});
+const gbox=document.getElementById('gbox'),gm=document.getElementById('gm');
+gbox.onclick=()=>{gbox.classList.add('open');setTimeout(()=>{gm.hidden=false;document.getElementById('gx').focus()},500)};
+const gclose=()=>{gm.hidden=true;gbox.classList.remove('open');gbox.focus()};
+document.getElementById('gx').onclick=gclose;gm.onclick=e=>{if(e.target===gm)gclose()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!gm.hidden)gclose()});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelector(':scope>img:not(.bg)')?.classList.add('kb')}}),{threshold:.12});
 document.querySelectorAll('.scene>img').forEach(i=>{const b=i.cloneNode();b.className='bg';b.alt='';b.style.objectPosition='';i.before(b)});
 document.querySelectorAll('.r').forEach(el=>io.observe(el));
