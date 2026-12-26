@@ -193,6 +193,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
   </div>
 </footer>
 
+<script src="khach.js"></script>
 <button id="mu" class="mu" aria-label="Bật nhạc" hidden>♪</button>
 <audio id="au" src="nhac-nen.mp3" loop preload="auto"></audio>
 <script>
@@ -229,7 +230,7 @@ mu.onclick=e=>{e.stopPropagation();au.paused?play():(au.pause(),setOn(false))};
 const first=()=>{if(au.paused&&!mu.dataset.off)play()};
 ['pointerdown','keydown','touchstart'].forEach(t=>addEventListener(t,first,{once:true}));
 mu.addEventListener('click',()=>{if(au.paused)mu.dataset.off=1});
-const ov=document.getElementById('ov'),guest=(new URLSearchParams(location.search).get('moi')||'').trim().slice(0,80);
+const ov=document.getElementById('ov'),qs=new URLSearchParams(location.search),guest=((window.KHACH||{})[qs.get('k')]||qs.get('moi')||'').trim().slice(0,80);
 if(guest){document.getElementById('gn').textContent=guest;document.getElementById('rn').value=guest}
 document.body.classList.add('lock');
 document.getElementById('op').onclick=()=>{ov.classList.add('hide');document.body.classList.remove('lock');play();setTimeout(()=>ov.remove(),1100)};
