@@ -323,11 +323,12 @@ const pics=['7652','7318x','7103','7088','7735','7531','7928','8030','8322','838
 const reel=$('reel');
 reel.innerHTML=pics.map(p=>`<figure><img loading="lazy" src="img/${p}.jpg" alt="Ảnh cưới"></figure>`).join('');
 const idx=$('idx'),w0=()=>reel.firstElementChild.offsetWidth+10;
-const upd=()=>{const k=Math.round(reel.scrollLeft/w0());idx.textContent=(k+1)+' / '+pics.length;[...reel.children].forEach((f,i)=>f.classList.toggle('on',i===k))};upd();reel.addEventListener('scroll',upd,{passive:true});
+const cen=()=>{const c=reel.scrollLeft+reel.clientWidth/2;let b=0,d=1e9;[...reel.children].forEach((f,i)=>{const x=Math.abs(f.offsetLeft+f.offsetWidth/2-c);if(x<d){d=x;b=i}});return b};
+const upd=()=>{const k=cen();idx.textContent=(k+1)+' / '+pics.length;[...reel.children].forEach((f,i)=>f.classList.toggle('on',i===k))};upd();reel.addEventListener('scroll',upd,{passive:true});
 const step=d=>reel.scrollBy({left:d*w0(),behavior:'smooth'});
 $('prev').onclick=()=>{stop();step(-1)};$('next').onclick=()=>{stop();step(1)};
 let hold=0;const stop=()=>hold=Date.now();['pointerdown','touchstart','wheel'].forEach(t=>reel.addEventListener(t,stop,{passive:true}));
-setInterval(()=>{if(Date.now()-hold<6000||document.hidden)return;const k=Math.round(reel.scrollLeft/w0());reel.scrollTo({left:(k+1>=pics.length?0:(k+1)*w0()),behavior:'smooth'})},3500);
+setInterval(()=>{if(Date.now()-hold<6000||document.hidden)return;const k=cen(),n=reel.children[k+1];reel.scrollTo({left:(n?n.offsetLeft-(reel.clientWidth-n.offsetWidth)/2:0),behavior:'smooth'})},3500);
 
 const first=(new Date(2027,0,1).getDay()+6)%7;
 $('grid').innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map(d=>`<div class="h">${d}</div>`).join('')+'<div></div>'.repeat(first)+Array.from({length:31},(_,i)=>`<div class="${i===9||i===10?'hl':''}">${i+1}</div>`).join('');
