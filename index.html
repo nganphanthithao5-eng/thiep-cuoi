@@ -329,12 +329,12 @@ const pics=['7652','7318x','7103','7088','7735','7531','7928','8030','8322','838
 const reel=$('reel');
 reel.innerHTML=pics.map(p=>`<figure><img loading="lazy" src="img/${p}.jpg" alt="Ảnh cưới"></figure>`).join('');
 const idx=$('idx'),lb=$('lb'),lbi=$('lbi');let cur=0;
-const show=i=>{cur=(i+pics.length)%pics.length;lbi.src='img/'+pics[cur]+'.jpg';idx.textContent=(cur+1)+' / '+pics.length;lb.hidden=false};
-[...reel.children].forEach((fg,i)=>fg.onclick=()=>show(i));
-$('prev').onclick=e=>{e.stopPropagation();show(cur-1)};$('next').onclick=e=>{e.stopPropagation();show(cur+1)};
+const lbShow=i=>{cur=(i+pics.length)%pics.length;lbi.src='img/'+pics[cur]+'.jpg';idx.textContent=(cur+1)+' / '+pics.length;lb.hidden=false};
+[...reel.children].forEach((fg,i)=>fg.onclick=()=>lbShow(i));
+$('prev').onclick=e=>{e.stopPropagation();lbShow(cur-1)};$('next').onclick=e=>{e.stopPropagation();lbShow(cur+1)};
 $('lbx').onclick=()=>lb.hidden=true;lb.onclick=e=>{if(e.target===lb)lb.hidden=true};
-addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
-let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowLeft')lbShow(cur-1);if(e.key==='ArrowRight')lbShow(cur+1)});
+let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lbShow(cur+(d<0?1:-1))});
 
 const first=(new Date(2027,0,1).getDay()+6)%7;
 $('grid').innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map(d=>`<div class="h">${d}</div>`).join('')+'<div></div>'.repeat(first)+Array.from({length:31},(_,i)=>`<div class="${i===9||i===10?'hl':''}">${i+1}</div>`).join('');
