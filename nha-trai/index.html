@@ -74,18 +74,12 @@ body.lock{overflow:hidden}
 .yr{font:500 22px "Cormorant Garamond",serif;letter-spacing:.3em;margin:10px 0 4px;color:var(--wine)}
 .lunar{font:italic 17px "Cormorant Garamond",serif;color:var(--dim);margin:0}
 
-.reel{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px 14px 10px;max-width:720px;margin:auto}
-@media(min-width:600px){.reel{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.reel figure{margin:0;aspect-ratio:2/3;overflow:hidden;border-radius:6px;box-shadow:0 6px 16px #0002;background:#eadfd0;cursor:zoom-in}
-.reel figure:nth-child(5n+1){grid-column:span 2;aspect-ratio:4/3}
-.reel img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-.reel figure:hover img{transform:scale(1.04)}
-#lb{position:fixed;inset:0;z-index:60;background:#000e;display:flex;align-items:center;justify-content:center}
-#lb[hidden]{display:none}
-#lb img{max-width:94vw;max-height:84vh;width:auto;height:auto;object-fit:contain;border-radius:4px}
-#lb button{position:absolute;background:none;border:0;color:#fff;font-size:40px;width:56px;height:56px;cursor:pointer}
-#lb .x{top:8px;right:8px;font-size:32px}#lb .p{left:4px}#lb .n{right:4px}
-#lb span{position:absolute;bottom:18px;color:#fff;font-size:14px}
+.reel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 18px 10px}
+.reel::-webkit-scrollbar{display:none}
+.reel figure{flex:0 0 min(78vw,340px);aspect-ratio:2/3;margin:0;scroll-snap-align:center;overflow:hidden;border-radius:6px;box-shadow:0 8px 20px #0002;background:#eadfd0}
+.reel figure{transition:transform .5s,opacity .5s;transform:scale(.9);opacity:.6}
+.reel figure.on{transform:none;opacity:1}
+.reel img{width:100%;height:100%;object-fit:cover}
 .nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:14px}
 .nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--wine);background:none;color:var(--wine);font-size:20px;cursor:pointer}
 .nav span{font:500 16px "Cormorant Garamond",serif;min-width:60px;color:var(--dim)}
@@ -220,7 +214,7 @@ footer{text-align:center;padding:30px 18px 90px}
   <p class="lbl">Khoảnh khắc</p>
   <h2>Album ảnh</h2>
   <div class="reel" id="reel"></div>
-  <div id="lb" hidden><img id="lbi" alt="Ảnh cưới"><button class="x" id="lbx" aria-label="Đóng">×</button><button class="p" id="prev" aria-label="Ảnh trước">‹</button><button class="n" id="next" aria-label="Ảnh sau">›</button><span id="idx"></span></div>
+  <div class="nav"><button id="prev" aria-label="Ảnh trước">‹</button><span id="idx"></span><button id="next" aria-label="Ảnh sau">›</button></div>
 </section>
 
 <div class="wrap">
@@ -317,13 +311,12 @@ const $=id=>document.getElementById(id);
 const pics=['7652','7318x','7103','7088','7735','7531','7928','8030','8322','8381','8471','8288','8396','7620','7782','8746','8657','8720','8767','7213','8161'];
 const reel=$('reel');
 reel.innerHTML=pics.map(p=>`<figure><img loading="lazy" src="../img/${p}.jpg" alt="Ảnh cưới"></figure>`).join('');
-const idx=$('idx'),lb=$('lb'),lbi=$('lbi');let cur=0;
-const lbShow=i=>{cur=(i+pics.length)%pics.length;lbi.src='../img/'+pics[cur]+'.jpg';idx.textContent=(cur+1)+' / '+pics.length;lb.hidden=false};
-[...reel.children].forEach((fg,i)=>fg.onclick=()=>lbShow(i));
-$('prev').onclick=e=>{e.stopPropagation();lbShow(cur-1)};$('next').onclick=e=>{e.stopPropagation();lbShow(cur+1)};
-$('lbx').onclick=()=>lb.hidden=true;lb.onclick=e=>{if(e.target===lb)lb.hidden=true};
-addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')lb.hidden=true;if(e.key==='ArrowLeft')lbShow(cur-1);if(e.key==='ArrowRight')lbShow(cur+1)});
-let tx=0;lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lbShow(cur+(d<0?1:-1))});
+const idx=$('idx'),w0=()=>reel.firstElementChild.offsetWidth+10;
+const upd=()=>{const k=Math.round(reel.scrollLeft/w0());idx.textContent=(k+1)+' / '+pics.length;[...reel.children].forEach((f,i)=>f.classList.toggle('on',i===k))};upd();reel.addEventListener('scroll',upd,{passive:true});
+const step=d=>reel.scrollBy({left:d*w0(),behavior:'smooth'});
+$('prev').onclick=()=>{stop();step(-1)};$('next').onclick=()=>{stop();step(1)};
+let hold=0;const stop=()=>hold=Date.now();['pointerdown','touchstart','wheel'].forEach(t=>reel.addEventListener(t,stop,{passive:true}));
+setInterval(()=>{if(Date.now()-hold<6000||document.hidden)return;const k=Math.round(reel.scrollLeft/w0());reel.scrollTo({left:(k+1>=pics.length?0:(k+1)*w0()),behavior:'smooth'})},3500);
 
 const first=(new Date(2027,0,1).getDay()+6)%7;
 $('grid').innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map(d=>`<div class="h">${d}</div>`).join('')+'<div></div>'.repeat(first)+Array.from({length:31},(_,i)=>`<div class="${i===10?'hl':''}">${i+1}</div>`).join('');
